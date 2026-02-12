@@ -12,16 +12,26 @@
 出力結果が以下の通り縦に並ぶようにしてください。
 */
 
+/*
+[ask]
+
+if文の条件を書く順番について
+
+「4の倍数かつ5の倍数である時」を最初の条件にした理由ってありますかね？
+*/
+
+// 特に意図はなし。多分寝ぼけていた
+
 for ($i = 1 ; $i <= 100;$i++){
   $text = $i;
-  if($i % 4 == 0 && $i % 5 == 0){
-    $text = 'tic-tac';
-  }
-  elseif($i % 4 == 0){
+  if($i % 4 == 0){
     $text = 'tic';
   }
   elseif($i % 5 == 0){
     $text = 'tac';
+  }
+  elseif($i % 4 == 0 && $i % 5 == 0){
+    $text = 'tic-tac';
   }      
   echo $text.'
 ';
@@ -149,19 +159,28 @@ $yamada->attend('PHP');
 出力結果(2021年3月2日の場合)
 2021-02-02
 */
+
+/*
+練習問題2 Q5-1
+
+こちらの2行は、1行で書くことができます！
+*/
 $date = new DateTime();
-$date->modify('-1 months');
-echo $date->format('Y-m-d');
+echo $date->modify('-1 months')->format('Y-m-d');
 
 /* ------------------------ Q5_問題2 ------------------------ */
 /*
 今日の日付と1992年4月25日との日付の差を計算して、総日数を出力しましょう。
 */
+
+/*
+[nits]
+Q5-2もQ5-1と同様、メソッドチェーンで書いてみてください！
+*/
 $date = new DateTime();
 $oldDate = new DateTime('1992-04-25');
 
-$diff = $oldDate->diff($date);
-echo 'あの日から'.$diff->days.'日が経過した';
+echo 'あの日から'.$oldDate->diff($date)->days.'日が経過した';
 
 
 ?>

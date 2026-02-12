@@ -29,17 +29,16 @@ $deviceの値が「mac」だったら、「使用OSは、macです。」と表�
 $deviceの値が上記2つ以外だったら、「どちらでもありません。」と表示。
 但し、ifとelseのみを使用して処理を作成してください。（elseif は使わないでください）
 */
+
+/* [nits]
+こちらif文をネストしなくても実は1回のif文で記述することができますので、やってみましょう！  */
  $device = "linux";
- if($device == 'windows'){
-     echo '使用OSは、',$device,'です。';
-  }
-  else{
-    if($device == 'mac'){
-      echo '使用OSは、',$device,'です。';
-    }
-    else{
+if($device == 'windows' || $device == 'mac'){
+  echo '使用OSは、',$device,'です。';
+}
+else{
       echo 'どちらでもありません';
-    }
+}
   }
 
 
@@ -113,10 +112,20 @@ hello関数の引数に名前を渡して実行し、その返り値をechoし�
 引数に渡す名前は任意で構いません。
 引数として渡す値を変えて2回実行することで2つの文章を表示しましょう。
 */
+
+/*
+[ask]
+
+このうち、返り値はどれにあたりますか？
+返り値が返る場所はどこでしょうか？
+*/
 function hello($name){
+    // return後に宣言しているものが返り値となる
+    // $name.'さんこんにちは'
     return $name.'さんこんにちは
 ';
 }
+// hello関数の返り値が呼び出されてechoで出力される  
 echo hello('松田');
 echo hello('上杉');
 
