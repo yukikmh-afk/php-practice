@@ -24,15 +24,15 @@ if文の条件を書く順番について
 
 for ($i = 1 ; $i <= 100;$i++){
   $text = $i;
-  if($i % 4 == 0){
+  if($i %4 == 0 && $i %5 == 0){
+    $text == 'tic-tac';
+  }
+  elseif($i % 4 == 0){
     $text = 'tic';
   }
   elseif($i % 5 == 0){
     $text = 'tac';
   }
-  elseif($i % 4 == 0 && $i % 5 == 0){
-    $text = 'tic-tac';
-  }      
   echo $text.'
 ';
 }
